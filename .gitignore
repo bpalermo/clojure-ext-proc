@@ -1,0 +1,40 @@
+# Leiningen files
+.lein-repl-history
+target/
+.lein-failures
+.lein-plugins/
+
+# Shadow-cljs files
+.shadow-cljs/
+node_modules/
+public/js/compiled/
+shadow-cljs.edn
+
+# Clojure CLI tools (deps.edn) files
+.cpcache/
+.clj-kondo/
+.lsp/
+.nrepl-port
+.nrepl-history
+
+# Editor/IDE specific files
+.idea/
+.vscode/
+*.swp
+*~
+# Emacs
+#*#
+#.#*
+.#*
+*.elc
+.dir-locals.el
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Test reports
+test-results/
+
+# User-specific configuration (if not intended for sharing)
+config/local.edn

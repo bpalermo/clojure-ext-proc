@@ -1,0 +1,9 @@
+.clj-kondo
+.idea
+.lsp
+doc
+target
+test
+CHANGELOG.md
+LICENSE
+README.md

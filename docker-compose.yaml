@@ -1,0 +1,24 @@
+services:
+  envoy:
+    image: envoyproxy/envoy:v1.35-latest
+    command:
+      - "--concurrency"
+      - "2"
+      - "--config-path"
+      - "/etc/envoy/envoy.yaml"
+      - "--log-level"
+      - "warn"
+    ports:
+      - "80:80"
+      - "9001:9001"
+    volumes:
+      - ./.config/envoy.yaml:/etc/envoy/envoy.yaml
+  echo:
+    image: gcr.io/k8s-staging-gateway-api/echo-basic:v20231214-v1.0.0-140-gf544a46e
+    environment:
+      POD_NAME: "echo-0"
+      NAMESPACE: "default"
+    network_mode: "service:envoy"
+  router:
+    build: .
+    network_mode: "service:envoy"
